@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LibraryHub - Library Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">📚</span>
+                    <span class="logo-text">LibraryHub</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-section="dashboard">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text">Dashboard</span>
+                </button>
+                <button class="nav-item" data-section="books">
+                    <span class="nav-icon">📖</span>
+                    <span class="nav-text">Books</span>
+                </button>
+                <button class="nav-item" data-section="add-book">
+                    <span class="nav-icon">➕</span>
+                    <span class="nav-text">Add Book</span>
+                </button>
+                <button class="nav-item" data-section="members">
+                    <span class="nav-icon">👥</span>
+                    <span class="nav-text">Members</span>
+                </button>
+                <button class="nav-item" data-section="transactions">
+                    <span class="nav-icon">🔄</span>
+                    <span class="nav-text">Transactions</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">👤</div>
+                    <div class="user-info">
+                        <p class="user-name">Admin User</p>
+                        <p class="user-role">Librarian</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menu-toggle">☰</button>
+                    <h1 class="page-title">Dashboard</h1>
+                </div>
+                <div class="header-right">
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" placeholder="Search anything...">
+                    </div>
+                    <button class="notification-btn">🔔</button>
+                    <button class="settings-btn">⚙️</button>
+                </div>
+            </header>
+
+            <main class="content-area">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active">
+                <div class="section-header">
+                    <h2>Dashboard</h2>
+                    <p class="section-subtitle">Overview of your library statistics</p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">📚</div>
+                        <div class="stat-content">
+                            <h3>Total Books</h3>
+                            <p class="stat-number" id="total-books">0</p>
+                            <p class="stat-label">In library catalog</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-content">
+                            <h3>Available Books</h3>
+                            <p class="stat-number" id="available-books">0</p>
+                            <p class="stat-label">Ready to borrow</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📤</div>
+                        <div class="stat-content">
+                            <h3>Borrowed Books</h3>
+                            <p class="stat-number" id="borrowed-books">0</p>
+                            <p class="stat-label">Currently checked out</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-content">
+                            <h3>Total Members</h3>
+                            <p class="stat-number" id="total-members">0</p>
+                            <p class="stat-label">Registered users</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="recent-activity">
+                    <div class="card-header">
+                        <h3>Recent Activity</h3>
+                        <button class="view-all-btn">View All</button>
+                    </div>
+                    <div id="recent-activity-list"></div>
+                </div>
+            </section>
+
+            <!-- Books Section -->
+            <section id="books" class="section">
+                <div class="section-header">
+                    <h2>Book Catalog</h2>
+                    <p class="section-subtitle">Browse and manage your library collection</p>
+                </div>
+                <div class="toolbar">
+                    <div class="search-bar">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="search-input" placeholder="Search books by title, author, or ISBN...">
+                    </div>
+                    <div class="filter-group">
+                        <select id="category-filter">
+                            <option value="all">All Categories</option>
+                            <option value="fiction">Fiction</option>
+                            <option value="non-fiction">Non-Fiction</option>
+                            <option value="science">Science</option>
+                            <option value="technology">Technology</option>
+                            <option value="history">History</option>
+                            <option value="biography">Biography</option>
+                        </select>
+                        <select id="status-filter">
+                            <option value="all">All Status</option>
+                            <option value="available">Available</option>
+                            <option value="borrowed">Borrowed</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="books-grid" id="books-grid"></div>
+            </section>
+
+            <!-- Add Book Section -->
+            <section id="add-book" class="section">
+                <div class="section-header">
+                    <h2>Add New Book</h2>
+                    <p class="section-subtitle">Add a new book to the library catalog</p>
+                </div>
+                <div class="form-container">
+                    <form id="add-book-form" class="form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="book-title">Title *</label>
+                                <input type="text" id="book-title" placeholder="Enter book title" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="book-author">Author *</label>
+                                <input type="text" id="book-author" placeholder="Enter author name" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="book-isbn">ISBN *</label>
+                                <input type="text" id="book-isbn" placeholder="Enter ISBN number" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="book-category">Category *</label>
+                                <select id="book-category" required>
+                                    <option value="">Select Category</option>
+                                    <option value="fiction">Fiction</option>
+                                    <option value="non-fiction">Non-Fiction</option>
+                                    <option value="science">Science</option>
+                                    <option value="technology">Technology</option>
+                                    <option value="history">History</option>
+                                    <option value="biography">Biography</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="book-copies">Number of Copies *</label>
+                            <input type="number" id="book-copies" min="1" placeholder="Enter number of copies" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="book-description">Description</label>
+                            <textarea id="book-description" rows="4" placeholder="Enter book description"></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">
+                                <span class="btn-icon">➕</span>
+                                Add Book
+                            </button>
+                            <button type="reset" class="btn btn-secondary">Reset</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Members Section -->
+            <section id="members" class="section">
+                <div class="section-header">
+                    <h2>Library Members</h2>
+                    <p class="section-subtitle">Manage library members and their accounts</p>
+                </div>
+                <div class="toolbar">
+                    <button class="btn btn-primary" id="add-member-btn">
+                        <span class="btn-icon">➕</span>
+                        Add Member
+                    </button>
+                </div>
+                <div class="members-grid" id="members-grid"></div>
+            </section>
+
+            <!-- Transactions Section -->
+            <section id="transactions" class="section">
+                <div class="section-header">
+                    <h2>Transactions</h2>
+                    <p class="section-subtitle">Manage book borrowing and returns</p>
+                </div>
+                <div class="transaction-form-container">
+                    <div class="card-header">
+                        <h3>Borrow/Return Book</h3>
+                    </div>
+                    <form id="transaction-form" class="form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="transaction-member">Select Member *</label>
+                                <select id="transaction-member" required>
+                                    <option value="">Select Member</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="transaction-book">Select Book *</label>
+                                <select id="transaction-book" required>
+                                    <option value="">Select Book</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-success" id="borrow-btn">
+                                <span class="btn-icon">📤</span>
+                                Borrow Book
+                            </button>
+                            <button type="button" class="btn btn-warning" id="return-btn">
+                                <span class="btn-icon">📥</span>
+                                Return Book
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="transactions-list">
+                    <div class="card-header">
+                        <h3>Transaction History</h3>
+                        <button class="view-all-btn">View All</button>
+                    </div>
+                    <div id="transactions-history"></div>
+                </div>
+            </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Add Member Modal -->
+    <div id="member-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Member</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="add-member-form" class="form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="member-name">Name *</label>
+                        <input type="text" id="member-name" placeholder="Enter full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="member-email">Email *</label>
+                        <input type="email" id="member-email" placeholder="Enter email address" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="member-phone">Phone</label>
+                    <input type="tel" id="member-phone" placeholder="Enter phone number">
+                </div>
+                <div class="form-group">
+                    <label for="member-address">Address</label>
+                    <textarea id="member-address" rows="3" placeholder="Enter address"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <span class="btn-icon">➕</span>
+                        Add Member
+                    </button>
+                    <button type="button" class="btn btn-secondary close-modal">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Book Modal -->
+    <div id="edit-book-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Book</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="edit-book-form" class="form">
+                <input type="hidden" id="edit-book-id">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="edit-book-title">Title *</label>
+                        <input type="text" id="edit-book-title" placeholder="Enter book title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-book-author">Author *</label>
+                        <input type="text" id="edit-book-author" placeholder="Enter author name" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="edit-book-isbn">ISBN *</label>
+                        <input type="text" id="edit-book-isbn" placeholder="Enter ISBN number" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-book-category">Category *</label>
+                        <select id="edit-book-category" required>
+                            <option value="">Select Category</option>
+                            <option value="fiction">Fiction</option>
+                            <option value="non-fiction">Non-Fiction</option>
+                            <option value="science">Science</option>
+                            <option value="technology">Technology</option>
+                            <option value="history">History</option>
+                            <option value="biography">Biography</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="edit-book-copies">Number of Copies *</label>
+                    <input type="number" id="edit-book-copies" min="1" placeholder="Enter number of copies" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-book-description">Description</label>
+                    <textarea id="edit-book-description" rows="4" placeholder="Enter book description"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <span class="btn-icon">💾</span>
+                        Update Book
+                    </button>
+                    <button type="button" class="btn btn-secondary close-modal">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
